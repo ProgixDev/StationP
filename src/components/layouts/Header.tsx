@@ -36,14 +36,14 @@ export default function Header() {
 
   return (
     <>
-      {/* ─── NAVBAR FLOTTANTE ─── */}
-      <header className="fixed top-0 left-0 right-0 z-50 px-0 pt-4 lg:pt-5">
-        {/* Hauteur fixe h-[68px] — le logo ne peut jamais gonfler la navbar */}
+      {/* ─── NAVBAR COLLÉE EN HAUT (pleine largeur, sans arrondi) ─── */}
+      <header className="fixed top-0 left-0 right-0 z-50">
+        {/* Hauteur fixe h-16 — le logo ne peut jamais gonfler la navbar */}
         <div
-          className={`w-full h-16 min-h-16 max-h-16 flex items-center justify-between rounded-2xl pl-1 pr-4 lg:pr-6 transition-all duration-300 overflow-hidden ${
+          className={`w-full h-16 min-h-16 max-h-16 flex items-center justify-between pl-1 pr-4 lg:pr-6 transition-all duration-300 overflow-hidden ${
             scrolled
-              ? "bg-white/95 backdrop-blur-md shadow-xl border border-zinc-100"
-              : "bg-white lg:bg-white/10 lg:backdrop-blur-md border border-zinc-100 lg:border-white/25 shadow-sm lg:shadow-none"
+              ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-zinc-200"
+              : "bg-white/90 backdrop-blur-md shadow-sm border-b border-zinc-200"
           }`}
         >
           {/* Logo : contraint à max-h-[52px] — jamais plus grand que la navbar */}
@@ -66,22 +66,14 @@ export default function Header() {
               <Link
                 key={href}
                 href={href}
-                className={`text-sm font-semibold transition-colors ${
-                  scrolled
-                    ? "text-zinc-600 hover:text-[#4A7C44]"
-                    : "text-white/85 hover:text-white"
-                }`}
+                className="text-sm font-bold text-zinc-800 hover:text-[#4A7C44] transition-colors"
               >
                 {label}
               </Link>
             ))}
             <button
               onClick={scrollToForm}
-              className={`px-5 py-2 rounded-full font-bold text-sm transition-all duration-200 hover:scale-105 active:scale-95 shadow-md ${
-                scrolled
-                  ? "bg-[#4A7C44] text-white hover:bg-[#3a6235] shadow-[#4A7C44]/20"
-                  : "bg-white text-[#4A7C44] hover:bg-white/90"
-              }`}
+              className="px-5 py-2 rounded-full font-bold text-sm transition-all duration-200 hover:scale-105 active:scale-95 shadow-md bg-[#4A7C44] text-white hover:bg-[#3a6235] shadow-[#4A7C44]/20"
             >
               S'inscrire
             </button>
