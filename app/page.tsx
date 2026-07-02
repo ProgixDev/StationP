@@ -11,10 +11,10 @@ export default function Home() {
     <main>
       <Header />
       <Hero />
+      <MapSection />
       <Trouver />
       <HowitWorks />
       <FAQ />
-      <MapSection />
       <Footer />
     </main>
   );

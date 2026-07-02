@@ -52,8 +52,8 @@ export default function MapSection() {
   }, []);
 
   return (
-    <section id="carte" className="bg-white pt-8 lg:pt-12">
-      <div className="max-w-7xl mx-auto px-6 lg:px-20">
+    <section id="carte" className="bg-white py-8 lg:py-12 px-6 lg:px-20">
+      <div className="max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
           <div>
             <span className="inline-flex items-center gap-1.5 text-[#4A7C44] font-bold tracking-widest uppercase text-[10px] mb-3">
@@ -68,23 +68,23 @@ export default function MapSection() {
             jamais affichée publiquement.
           </p>
         </div>
-      </div>
 
-      {/* Carte pleine largeur, collée au footer */}
-      <div className="relative h-80 sm:h-96 lg:h-[480px] w-full border-t border-zinc-200">
-        {MAPBOX_TOKEN ? (
-          <MapboxBornesMap token={MAPBOX_TOKEN} points={points} />
-        ) : (
-          <div className="h-full w-full flex flex-col items-center justify-center gap-3 bg-[#f4f9f4] text-center px-6">
-            <div className="w-12 h-12 rounded-2xl bg-[#4A7C44]/10 flex items-center justify-center">
-              <MapPin className="text-[#4A7C44]" size={22} />
+        {/* Carte en haut de page, sous le hero */}
+        <div className="relative h-72 sm:h-96 lg:h-[440px] rounded-3xl overflow-hidden border border-zinc-200 shadow-sm">
+          {MAPBOX_TOKEN ? (
+            <MapboxBornesMap token={MAPBOX_TOKEN} points={points} />
+          ) : (
+            <div className="h-full w-full flex flex-col items-center justify-center gap-3 bg-[#f4f9f4] text-center px-6">
+              <div className="w-12 h-12 rounded-2xl bg-[#4A7C44]/10 flex items-center justify-center">
+                <MapPin className="text-[#4A7C44]" size={22} />
+              </div>
+              <p className="text-zinc-500 text-sm font-medium max-w-sm">
+                La carte s&apos;affichera ici dès que le token Mapbox sera configuré
+                (NEXT_PUBLIC_MAPBOX_TOKEN).
+              </p>
             </div>
-            <p className="text-zinc-500 text-sm font-medium max-w-sm">
-              La carte s&apos;affichera ici dès que le token Mapbox sera configuré
-              (NEXT_PUBLIC_MAPBOX_TOKEN).
-            </p>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </section>
   );
