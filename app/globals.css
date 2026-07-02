@@ -53,3 +53,23 @@ body {
   background: var(--color-accent);
   color: var(--color-accent-contrast);
 }
+
+/* ── Popup Mapbox (carte du réseau) ─────────────────────────── */
+.mapboxgl-popup-content {
+  border-radius: 16px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 16px 40px -12px rgba(11, 28, 19, 0.28) !important;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif !important;
+}
+
+.mapboxgl-popup-close-button {
+  font-size: 18px !important;
+  padding: 2px 8px !important;
+  color: #71717a !important;
+  border-radius: 9999px !important;
+}
+
+.mapboxgl-popup-close-button:hover {
+  background: transparent !important;
+  color: #18181b !important;
+}
