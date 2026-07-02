@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { MapPin, Loader2 } from "lucide-react";
-import type { MapPoint } from "./GoogleBornesMap";
+import type { MapPoint } from "./MapboxBornesMap";
 
-// Google Maps manipule `window` : rendu côté client uniquement.
-const GoogleBornesMap = dynamic(() => import("./GoogleBornesMap"), {
+// Mapbox GL manipule `window` : rendu côté client uniquement.
+const MapboxBornesMap = dynamic(() => import("./MapboxBornesMap"), {
   ssr: false,
   loading: () => (
     <div className="h-full w-full flex items-center justify-center bg-[#f4f9f4]">
@@ -15,8 +15,7 @@ const GoogleBornesMap = dynamic(() => import("./GoogleBornesMap"), {
   ),
 });
 
-const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
-const GOOGLE_MAPS_MAP_ID = process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID ?? "DEMO_MAP_ID";
+const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
 
 /** Zones affichées tant qu'aucun propriétaire n'est encore enregistré. */
 const LAUNCH_ZONES: MapPoint[] = [
@@ -73,20 +72,16 @@ export default function MapSection() {
 
       {/* Carte pleine largeur, collée au footer */}
       <div className="relative h-80 sm:h-96 lg:h-[480px] w-full border-t border-zinc-200">
-        {GOOGLE_MAPS_API_KEY ? (
-          <GoogleBornesMap
-            apiKey={GOOGLE_MAPS_API_KEY}
-            mapId={GOOGLE_MAPS_MAP_ID}
-            points={points}
-          />
+        {MAPBOX_TOKEN ? (
+          <MapboxBornesMap token={MAPBOX_TOKEN} points={points} />
         ) : (
           <div className="h-full w-full flex flex-col items-center justify-center gap-3 bg-[#f4f9f4] text-center px-6">
             <div className="w-12 h-12 rounded-2xl bg-[#4A7C44]/10 flex items-center justify-center">
               <MapPin className="text-[#4A7C44]" size={22} />
             </div>
             <p className="text-zinc-500 text-sm font-medium max-w-sm">
-              La carte s&apos;affichera ici dès que la clé Google Maps sera configurée
-              (NEXT_PUBLIC_GOOGLE_MAPS_API_KEY).
+              La carte s&apos;affichera ici dès que le token Mapbox sera configuré
+              (NEXT_PUBLIC_MAPBOX_TOKEN).
             </p>
           </div>
         )}
