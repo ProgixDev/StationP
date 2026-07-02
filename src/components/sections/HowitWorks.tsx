@@ -58,10 +58,22 @@ export default function InscriptionSection() {
     formData.append("type_utilisateur", userType === "driver" ? "Conducteur" : "Propriétaire (Hôte)");
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/elhoudaifi.soufian@gmail.com", {
-        method: "POST",
-        body: formData,
-      });
+      // Envoi email (comportement historique) + enregistrement Supabase en parallèle.
+      // L'enregistrement ne bloque pas le formulaire tant que la base n'est pas configurée.
+      const [response] = await Promise.all([
+        fetch("https://formsubmit.co/ajax/elhoudaifi.soufian@gmail.com", {
+          method: "POST",
+          body: formData,
+        }),
+        fetch("/api/inscription", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(formData.entries())),
+        }).catch((err) => {
+          console.warn("Enregistrement Supabase indisponible:", err);
+          return null;
+        }),
+      ]);
       if (response.ok) setSubmitted(true);
       else alert("Une erreur est survenue.");
     } catch {
@@ -191,6 +203,13 @@ export default function InscriptionSection() {
                   <input
                     name="code_postal"
                     placeholder="Code postal (ex : 1000)"
+                    required
+                    className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3.5 outline-none focus:border-[#4A7C44] focus:ring-1 focus:ring-[#4A7C44] transition-all text-sm"
+                  />
+
+                  <input
+                    name="adresse"
+                    placeholder="Adresse complète (rue, numéro, ville)"
                     required
                     className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3.5 outline-none focus:border-[#4A7C44] focus:ring-1 focus:ring-[#4A7C44] transition-all text-sm"
                   />
